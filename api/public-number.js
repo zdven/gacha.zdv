@@ -3,8 +3,8 @@ const countries={"US":"USA","GB":"UK","AU":"Australia","AT":"Austria","AZ":"Azer
 const base=(process.env.SHELEX_API_BASE||"https://otp-api.shelex.dev/api").replace(/\/+$/,"");
 async function upstream(path){
   const res=await fetch(base+path,{headers:{Accept:"application/json"},signal:AbortSignal.timeout(12000)});
-  if(!res.ok)throw Error("Upstream unavailable");
-  return res.json();
+  if(!res.ok)throw Object.assign(new Error("Upstream HTTP "+res.status),{code:"UPSTREAM_HTTP",status:res.status});
+  try{return await res.json()}catch{throw Object.assign(new Error("Invalid JSON"),{code:"UPSTREAM_JSON"})}
 }
 module.exports=async(req,res)=>{
   const send=(status,data)=>{res.statusCode=status;res.setHeader("Content-Type","application/json; charset=utf-8");res.setHeader("Cache-Control","no-store");res.end(JSON.stringify(data))};
@@ -13,15 +13,25 @@ module.exports=async(req,res)=>{
   try{
     if(id===null){
       const data=await upstream("/countries");
-      if(!Array.isArray(data))throw Error("Invalid countries");
+      if(!Array.isArray(data))throw Object.assign(new Error("Invalid countries"),{code:"UPSTREAM_SCHEMA"});
       const names=new Set(data.filter(c=>typeof c.country==="string"&&c.count>0).map(c=>c.country));
       return send(200,{countries:Object.keys(countries).filter(code=>names.has(countries[code]))});
     }
     if(!/^[A-Z]{2}$/.test(id)||!Object.hasOwn(countries,id))return send(404,{error:"Negara tidak disokong oleh penyedia"});
     const data=await upstream("/list/"+encodeURIComponent(countries[id]));
-    if(!Array.isArray(data.phones))throw Error("Invalid phone list");
+    if(!Array.isArray(data?.phones))throw Object.assign(new Error("Invalid phone list"),{code:"UPSTREAM_SCHEMA"});
     const numbers=[...new Set(data.phones.map(p=>String(p.value||"").replace(/[\s()+-]/g,"")).filter(v=>/^\d{7,15}$/.test(v)))];
     if(!numbers.length)return send(404,{error:"Tiada stok nombor awam untuk negara ini"});
     return send(200,{country:id,number:"+"+numbers[randomInt(numbers.length)],shared:true});
-  }catch{return send(503,{error:"Shelex tidak dapat dihubungi. Cuba lagi kemudian."})}
+  }catch(err){
+    const cause=err?.cause?.code||err?.code||err?.name;
+    let code="UPSTREAM_UNAVAILABLE",detail="Sambungan penyedia gagal.";
+    if(["ENOTFOUND","EAI_AGAIN"].includes(cause)){code="UPSTREAM_DNS";detail="DNS penyedia tidak dapat ditemui."}
+    else if(["TimeoutError","AbortError","ETIMEDOUT","UND_ERR_CONNECT_TIMEOUT","UND_ERR_HEADERS_TIMEOUT","UND_ERR_BODY_TIMEOUT"].includes(cause)){code="UPSTREAM_TIMEOUT";detail="Sambungan penyedia melebihi had masa."}
+    else if(cause==="UPSTREAM_HTTP"){code=cause;detail="Penyedia membalas HTTP "+err.status+"."}
+    else if(cause==="UPSTREAM_JSON"||cause==="UPSTREAM_SCHEMA"){code=cause;detail="Format respons penyedia tidak sah."}
+    else if(["ECONNREFUSED","ECONNRESET","ENETUNREACH","EHOSTUNREACH"].includes(cause)){code="UPSTREAM_NETWORK";detail="Sambungan rangkaian penyedia gagal."}
+    console.error("[XZSYNC] provider:",code,"cause:",cause||"unknown");
+    return send(503,{error:detail+" ("+code+")",code});
+  }
 };
