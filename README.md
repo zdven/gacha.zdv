@@ -1,17 +1,15 @@
-# XZSYNC Gacha
+# XZSYNC Gacha — Textbee
 
-Public-number selection uses the Shelex API. Shared public numbers are not assigned exclusively, and no private SMS or OTP inbox is provided. Use only for authorized testing. Availability depends on the upstream provider. No generated or simulated number fallback.
+Local-only selection of explicitly configured SIM numbers you own. Textbee checks registered Android device health; it does not issue new numbers. No public SMS or OTP inbox is exposed. API disabled on Vercel until private authentication is implemented.
 
-## Termux
-
-Node.js 18+ is required.
+Register your Android phone at https://app.textbee.dev and enable Receive SMS and heartbeats. Generate an API key and get the registered device ID in the dashboard. In Termux, run:
 
 ```sh
-node server.js
+read -s -p 'Textbee API key: ' TEXTBEE_API_KEY; echo
+export TEXTBEE_API_KEY
+read -r -p 'SIM entries JSON: ' TEXTBEE_NUMBERS
+export TEXTBEE_NUMBERS
+PORT=8080 node server.js
 ```
 
-Open http://localhost:3000.
-
-## Vercel
-
-The existing static page and `api/public-number.js` use same-origin requests. `SHELEX_API_BASE` is optional for an authorized self-hosted instance. Live upstream availability and Vercel deployment have not been verified.
+JSON entries are objects with country (ISO alpha-2), number (E.164), deviceId and simSlotIndex (0 for first SIM), in an array. Use your own registered SIM details. The server checks the active device and slot but cannot independently verify the configured number. Open http://localhost:8080. View incoming messages privately in Textbee dashboard. Keep credentials out of Git and chat. Node 18+. Free hosted plan supports one device; quotas and SIM costs may apply. Live account setup required. Older branch name retained for existing clones.
