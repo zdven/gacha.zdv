@@ -47,7 +47,47 @@
 @keyframes spark-pop{0%{opacity:0;transform:rotate(var(--angle)) translateX(20px) scale(.5)}25%{opacity:.85}100%{opacity:0;transform:rotate(var(--angle)) translateX(106px) scale(.2)}}
 @media(max-width:760px){.hero{min-height:310px}.hero .hero-inner{padding:27px 0 30px 8px}.hero .hero-copy{max-width:48%;font-size:14px;font-weight:500}.hero .hero-picture{width:60%;right:-3%;height:100%;top:0}.hero.photo-ready .hero-picture{background-image:url('hero-mobile.webp');width:58%;right:0;top:0;height:100%;background-position:center;background-size:cover;mask-image:linear-gradient(90deg,transparent 0%,#000 10%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 10%)}.hero h1{font-size:clamp(42px,10vw,68px)}.draw-stage{height:240px}.draw-machine{height:220px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.country-search{position:sticky;top:-6px;padding:8px 6px;background:#f9fbff;z-index:2}.country-search input{font:inherit;width:100%;padding:10px;border:1px solid #b7c7e6;border-radius:10px;background:white;color:#142650;outline-offset:2px}.country-search small{display:block;color:#52627f;font-size:11px;padding:5px 2px}#country-items button[hidden]{display:none}.options{max-height:min(340px,45vh);overscroll-behavior:contain}.picker{z-index:5}.options button{white-space:normal}.select-btn span:nth-child(2){min-width:0;overflow-wrap:anywhere}</style>
+.country-search{position:sticky;top:-6px;padding:8px 6px;background:#f9fbff;z-index:2}.country-search input{font:inherit;width:100%;padding:10px;border:1px solid #b7c7e6;border-radius:10px;background:white;color:#142650;outline-offset:2px}.country-search small{display:block;color:#52627f;font-size:11px;padding:5px 2px}#country-items button[hidden]{display:none}.options{max-height:min(340px,45vh);overscroll-behavior:contain}.picker{z-index:5}.options button{white-space:normal}.select-btn span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.hero{min-height:clamp(320px,29vw,570px);margin-top:-12px;align-items:center;background:linear-gradient(160deg,#b3c9ed,#e2ebfa 75%);overflow:hidden}
+.hero-inner{width:min(86%,1320px);padding:30px 0 36px 7%;z-index:3}
+.hero .hero-copy{max-width:39%;font-size:clamp(14px,1.25vw,20px)}
+.hero .scene{opacity:.55}
+.hero.photo-ready .hero-picture{inset:0 0 0 auto;width:65%;height:100%;background-size:contain;background-position:right center;mask-image:linear-gradient(90deg,transparent,#000 13%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%)}
+.hero.photo-ready .scene{opacity:.35}
+.hero.photo-ready::after{background:linear-gradient(0deg,#e6edfc 0%,transparent 8%);z-index:0}
+.gacha h2 span{color:var(--blue)}
+.gacha .primary{box-shadow:0 5px 12px #244ba34d,inset 0 0 0 1px #8ba9ff}
+@media(max-width:760px){
+.wrap{width:calc(100% - 28px)}
+.nav{padding:7px 17px;margin-top:7px;border-radius:18px}
+.brand{font-size:22px}.brand svg{width:29px;height:29px}
+.hero{min-height:0;height:clamp(225px,63vw,420px);margin-top:-5px;align-items:center}
+.hero .hero-inner{width:100%;padding:8px 0 12px 8%;margin:0}
+.hero .eyebrow{font-size:11px;margin:0 0 5px}
+.hero h1{font-size:clamp(34px,9.2vw,65px);line-height:.86;margin-bottom:7px}
+.hero .blue-line{margin:8px 0;width:36px;height:4px}
+.hero .hero-copy{font-size:clamp(10px,2.65vw,16px);max-width:42%;line-height:1.25;margin-bottom:8px}
+.hero .pill{padding:5px 8px;font-size:10px;max-width:48%}
+.hero .hero-picture{width:58%;right:0;top:0;height:100%;background-size:contain;background-position:right center}
+.hero.photo-ready .hero-picture{width:61%;height:100%;right:0;top:0;background-size:contain;background-position:right bottom;mask-image:linear-gradient(90deg,transparent,#000 9%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%)}
+.hero.photo-ready .hero-inner{z-index:3}
+.content{padding:0 0 16px}
+.gacha{padding:15px;gap:11px;border-radius:22px;background:linear-gradient(130deg,#f8faff,#dce7ff)}
+.gacha-intro{gap:12px}.gacha h2{font-size:clamp(20px,5.8vw,32px);margin:0 0 4px}
+.gacha p{font-size:clamp(11px,3.1vw,15px);line-height:1.3}
+.gacha .orb{width:51px;height:51px}
+.picker label{font-size:14px;margin-bottom:6px}
+.select-btn{min-height:42px;padding:9px 12px;font-size:14px}
+.gacha .primary{min-height:44px;padding:10px 12px;font-size:17px;border:1px solid #a8c5ff;box-shadow:0 0 0 2px #d0ddff,0 5px 12px #244ba34d,inset 0 0 9px #538bfb}
+.features{margin-top:10px;gap:7px}
+.feature{padding:10px 12px;gap:5px;border-radius:16px;background:linear-gradient(145deg,#f6f8ff,#e3eaff)}
+.feature h3{font-size:14px;line-height:1.1}.feature p{font-size:11px;line-height:1.25}
+.feature .tile-icon{width:35px;height:35px;border-radius:10px}.feature .tile-icon .icon{width:22px;height:22px}
+.footer{padding:8px 0 14px}
+}
+@media(max-width:360px){.features{grid-template-columns:repeat(3,minmax(0,1fr))}.feature{flex-direction:column;align-items:flex-start;padding:8px}.hero .hero-copy{font-size:10px}.hero .pill{font-size:9px}}
+
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -78,10 +118,10 @@
 <section class="hero">
 <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#landscape"/></svg>
 <div class="hero-picture" aria-hidden="true"></div><div class="petals" aria-hidden="true"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i></div>
-<div class="hero-inner wrap"><p class="eyebrow">XZSYNC</p><h1>Gacha<br><span>Nokos!!</span></h1><div class="blue-line"></div><p class="hero-copy">Pilih nombor awam pelbagai negara untuk pengujian yang dibenarkan. Nombor dikongsi, bukan milik eksklusif.</p><div class="pill"><svg class="icon"><use href="#bolt"/></svg>Tanpa daftar akaun</div></div>
+<div class="hero-inner wrap"><p class="eyebrow">XZSYNC</p><h1>Gacha<br><span>Nokos!!</span></h1><div class="blue-line"></div><p class="hero-copy">Pilih negara untuk mendapatkan nombor awam. Nombor dikongsi.</p><div class="pill"><svg class="icon"><use href="#bolt"/></svg>Tanpa daftar akaun</div></div>
 </section>
 <div class="content wrap">
-<section class="gacha panel"><div class="gacha-intro"><div class="orb" aria-hidden="true"></div><div class="gacha-text"><h2>Gacha Nokos!!</h2><p>Pilih negara dan mula gacha untuk mendapatkan nombor kosong (Nokos).</p></div></div>
+<section class="gacha panel"><div class="gacha-intro"><div class="orb" aria-hidden="true"></div><div class="gacha-text"><h2>Gacha <span>Nokos!!</span></h2><p>Pilih negara dan mula gacha untuk mendapatkan nombor kosong (Nokos).</p></div></div>
 <div class="picker"><label id="country-label"><svg class="icon"><use href="#globe"/></svg>Pilih Negara</label><button class="select-btn" id="country-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="country-label country-text"><span id="country-flag" class="flag">🇲🇾</span><span id="country-text">Malaysia (+60)</span><svg class="icon chev"><use href="#chevron"/></svg></button><div class="options" id="options" hidden><div class="country-search"><input id="country-search" type="search" placeholder="Cari negara atau kod..." aria-label="Cari negara" autocomplete="off"><small id="country-count"></small></div><div id="country-items" role="listbox" aria-labelledby="country-label"></div></div></div>
 <button class="primary" id="gacha"><svg class="icon"><use href="#box"/></svg>Gacha Nokos!!</button></section>
 <div class="features"><article class="feature panel"><div class="tile-icon"><svg class="icon"><use href="#bolt"/></svg></div><div><h3>Mudah</h3><p>Pilih negara dalam beberapa langkah.</p></div></article><article class="feature panel"><div class="tile-icon"><svg class="icon"><use href="#globe"/></svg></div><div><h3>Pelbagai Negara</h3><p>Senarai negara pilihan untuk nombor anda.</p></div></article><article class="feature panel"><div class="tile-icon"><svg class="icon"><use href="#shield"/></svg></div><div><h3>Sesi Peribadi</h3><p>Tanpa daftar akaun. Pilihan disimpan dalam sesi anda.</p></div></article></div>
